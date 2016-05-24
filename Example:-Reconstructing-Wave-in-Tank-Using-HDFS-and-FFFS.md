@@ -2,7 +2,7 @@ To create these three movies, we simulated a wave propagating in a fish-tank and
 
 | HDFS | FFFS(server time) | FFFS(user time) |
 |:----------------------------------:|:-------------------------------------:|:----------------------------------:|
-|![HDFS](https://github.com/songweijia/fffs/blob/master/showcases/movies/hdfs_snapshot.gif)|![FFFS(server time)](https://github.com/songweijia/fffs/blob/master/showcases/movies/fffs_servertime.gif)|![FFFS(user time)](https://github.com/songweijia/fffs/blob/master/showcases/movies/fffs_usertime.gif)|
+|![HDFS](https://github.com/songweijia/fffs/blob/master/showcases/movies/ezgif-hdfs_snapshot.gif?raw=true)|![FFFS(server time)](https://github.com/songweijia/fffs/blob/master/showcases/movies/ezgif-fffs_servertime.gif?raw=true)|![FFFS(user time)](https://github.com/songweijia/fffs/blob/master/showcases/movies/ezgif-fffs_usertime.gif?raw=true)|
 
 
 The image on the left used HDFS to store the files. HDFS has a time-based snapshot feature; we employed it to snapshot our files once every 100 milliseconds, yielding the 10 frames/second needed in the movie. In the middle, we see our Freeze Frame FS (FFFS), but configured it to ignore sensor time; instead, FFFS assumed that each update occurred at the time the data reached our file system storage node. On the right, FFFS extracts the time for each update from the image that was written (in effect, it trusts the sensor time). As it obvious from the figures, small temporal errors can hugely distort time-sensitive computations. We notice that not only are the left and middle ones distorted in a frame by frame sense, the errors aren’t systematic. The only way to correct them is to build applications that understand the time signals in the data.
